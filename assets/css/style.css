@@ -1,0 +1,2163 @@
+:root {
+    --burgundy: #641E32;
+    --burgundy-dark: #3D1423;
+    --burgundy-light: #8C4054;
+    --cream: #F8F5F1;
+    --gold: #C7A77A;
+    --white: #FFFFFF;
+    --dark: #292326;
+    --text-muted: #756B6D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1240px, 90%);
+    margin: auto;
+}
+
+
+/* PREMIUM HEADER */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 0;
+    background: rgba(48, 13, 27, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 28px;
+}
+
+.logo {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    position: relative;
+    display: inline-block;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
+    transition: color .3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -13px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width .3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =================================
+   ANKA PROJE - PREMIUM HERO SLIDER
+================================= */
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    min-height: 800px;
+    height: 88vh;
+    max-height: 940px;
+    overflow: hidden;
+    background: var(--burgundy-dark);
+    color: var(--white);
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 10, 20, .91) 0%,
+            rgba(45, 12, 25, .75) 38%,
+            rgba(45, 12, 25, .38) 72%,
+            rgba(25, 10, 15, .12) 100%
+        );
+}
+
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.hero-slide .container {
+    position: relative;
+    z-index: 2;
+    width: min(1240px, 90%);
+    margin: 0 auto;
+}
+
+.hero-slide .hero-content {
+    max-width: 760px;
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .9s ease .25s,
+        transform .9s ease .25s;
+}
+
+.hero-slide.active .hero-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* HERO LABEL */
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.hero-label::before {
+    content: "";
+    width: 38px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* HERO TITLE */
+
+.hero-slider .hero h1,
+.hero-slider h1 {
+    max-width: 760px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 6vw, 86px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+/* HERO DESCRIPTION */
+
+.hero-description {
+    max-width: 540px;
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 300;
+    letter-spacing: .3px;
+    color: rgba(255,255,255,.82);
+    margin-bottom: 42px;
+}
+
+/* HERO BUTTON */
+
+.hero-slider .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 56px;
+    padding: 0 34px;
+
+    background: var(--gold);
+    color: var(--burgundy-dark);
+
+    border: 1px solid var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: all .35s ease;
+}
+
+.hero-slider .btn:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* SLIDER ARROWS */
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: all .35s ease;
+}
+
+.slider-arrow:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    border-color: var(--gold);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-prev,
+.slider-arrow.prev {
+    left: 35px;
+}
+
+.slider-next,
+.slider-arrow.next {
+    right: 35px;
+}
+
+/* SLIDER DOTS */
+
+.slider-dots {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slider-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.45);
+
+    cursor: pointer;
+    transition: all .35s ease;
+}
+
+.slider-dot.active {
+    width: 36px;
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+/* SLIDER COUNTER */
+
+.slider-counter {
+    position: absolute;
+    bottom: 39px;
+    right: 65px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.current-slide {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.counter-line {
+    width: 35px;
+    height: 1px;
+    background: var(--gold);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .hero-slider {
+        min-height: 680px;
+        height: 85vh;
+    }
+
+    .hero-slide {
+        background-position: 60% center;
+    }
+
+    .hero-slide::before {
+        background: linear-gradient(
+            90deg,
+            rgba(35,10,20,.90),
+            rgba(45,12,25,.70)
+        );
+    }
+
+    .hero-slider .hero h1,
+    .hero-slider h1 {
+        font-size: clamp(42px, 9vw, 58px);
+        letter-spacing: -1px;
+        line-height: 1.12;
+    }
+
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 24px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 32px;
+    }
+
+    .hero-content {
+        padding: 150px 0 90px;
+    }
+
+    .slider-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    .slider-prev,
+    .slider-arrow.prev {
+        left: 12px;
+    }
+
+    .slider-next,
+    .slider-arrow.next {
+        right: 12px;
+    }
+
+    .slider-dots {
+        bottom: 30px;
+    }
+
+    .slider-counter {
+        display: none;
+    }
+
+    .hero-slider .btn {
+        min-height: 50px;
+        padding: 0 25px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .hero-slider {
+        min-height: 650px;
+    }
+
+    .hero-slider .hero h1,
+    .hero-slider h1 {
+        font-size: 40px;
+    }
+
+    .slider-arrow {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+.btn:hover {
+    background: var(--white);
+    transform: translateY(-3px);
+}
+
+/* INTRO */
+
+.section {
+    padding: 115px 0;
+}
+
+.section-title {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 28px;
+}
+
+.intro-text {
+    max-width: 760px;
+    font-size: 17px;
+    line-height: 2;
+    color: var(--text-muted);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--burgundy-dark);
+    color: var(--white);
+    padding: 38px 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 0;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        gap: 15px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero-slider {
+        min-height: 650px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 150px 0 70px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .intro-text {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 65px;
+}
+
+.service-card {
+    background: #fff;
+    padding: 42px 32px;
+    border-bottom: 3px solid transparent;
+    transition: all .3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-bottom-color: var(--gold);
+    box-shadow: 0 15px 40px rgba(61,20,35,.08);
+}
+
+.service-card span {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.service-card h3 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+    margin: 25px 0 15px;
+}
+
+.service-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+/* PROJECTS */
+
+.projects-section {
+    background: #fff;
+    padding: 110px 0;
+}
+
+.projects-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 50px;
+}
+
+.project-label {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.projects-heading .section-title {
+    margin-bottom: 0;
+}
+
+.project-link {
+    color: var(--burgundy);
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+    display: block;
+    background: var(--burgundy-dark);
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.08);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 28px;
+    color: white;
+    background: linear-gradient(
+        transparent 30%,
+        rgba(35, 10, 20, .88)
+    );
+}
+
+.project-overlay span {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.project-overlay h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    .projects-section {
+        padding: 75px 0;
+    }
+
+    .projects-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        height: 320px;
+    }
+}
+
+/* ABOUT PREVIEW */
+
+.about-preview {
+    padding: 120px 0;
+    background: var(--cream);
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-image {
+    height: 540px;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-label {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.about-content h2 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.about-content p:not(.about-label) {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 17px;
+}
+
+.about-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding-bottom: 9px;
+    color: var(--burgundy);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--gold);
+    transition: .3s;
+}
+
+.about-btn:hover {
+    color: var(--gold);
+}
+
+@media (max-width: 768px) {
+    .about-preview {
+        padding: 75px 0;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image {
+        height: 350px;
+    }
+}
+
+/* INNER PAGE HERO */
+
+.inner-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            rgba(45, 12, 25, .88),
+            rgba(45, 12, 25, .78)
+        ),
+        url("../images/hero.jpg") center/cover no-repeat;
+    color: white;
+    padding-top: 100px;
+}
+
+.inner-hero p {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.inner-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 65px);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.inner-hero span {
+    color: #eee5e5;
+    font-size: 15px;
+}
+
+/* ABOUT PAGE */
+
+.about-page {
+    padding: 110px 0;
+    background: var(--cream);
+}
+
+.about-page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+.about-page-image {
+    height: 530px;
+    overflow: hidden;
+}
+
+.about-page-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-page-content h2 {
+    color: var(--burgundy);
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.about-page-content p:not(.project-label) {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+/* VISION */
+
+.vision-section {
+    background: white;
+    padding: 100px 0;
+}
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+}
+
+.vision-grid span {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.vision-grid h2 {
+    font-family: Georgia, serif;
+    color: var(--burgundy);
+    font-size: 32px;
+    font-weight: 400;
+    margin: 22px 0;
+}
+
+.vision-grid p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+    .inner-hero {
+        min-height: 330px;
+    }
+
+    .about-page {
+        padding: 70px 0;
+    }
+
+    .about-page-grid,
+    .vision-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-page-image {
+        height: 350px;
+    }
+
+    .vision-section {
+        padding: 70px 0;
+    }
+}
+
+/* SERVICES PAGE */
+
+.services-intro {
+    padding: 100px 0 70px;
+    background: var(--cream);
+}
+
+.services-intro h2 {
+    font-family: Georgia, serif;
+    color: var(--burgundy);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 20px 0;
+}
+
+.services-intro > .container > p:last-child {
+    max-width: 720px;
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.service-detail-section {
+    padding: 30px 0 100px;
+    background: var(--cream);
+}
+
+.service-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+    margin-bottom: 90px;
+}
+
+.service-detail.reverse .service-detail-image {
+    order: 2;
+}
+
+.service-detail-image {
+    height: 420px;
+    overflow: hidden;
+}
+
+.service-detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.service-detail-image:hover img {
+    transform: scale(1.05);
+}
+
+.service-detail-content span {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.service-detail-content h2 {
+    font-family: Georgia, serif;
+    color: var(--burgundy);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 22px 0;
+}
+
+.service-detail-content p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.service-contact {
+    padding: 90px 0;
+    background: var(--burgundy-dark);
+    text-align: center;
+    color: white;
+}
+
+.service-contact p {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.service-contact h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .services-intro {
+        padding: 75px 0 45px;
+    }
+
+    .service-detail {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 65px;
+    }
+
+    .service-detail.reverse .service-detail-image {
+        order: 0;
+    }
+
+    .service-detail-image {
+        height: 300px;
+    }
+
+    .service-detail-content h2 {
+        font-size: 30px;
+    }
+}
+
+
+
+/* =================================
+   ANKA PROJE - HERO SLIDER DÜZENLEME
+================================= */
+
+.hero-slider {
+    position: relative;
+    min-height: 780px;
+    height: 780px;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    background: var(--burgundy-dark);
+}
+
+.hero-slider .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.hero-slider .hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-slider .hero-slide .container {
+    position: relative;
+    z-index: 2;
+    width: min(1240px, 90%);
+    margin: 0 auto;
+}
+
+.hero-slider .hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+/* SOL VE SAĞ OKLAR */
+
+.hero-slider .slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: rgba(61, 20, 35, 0.65);
+    color: var(--gold);
+
+    font-size: 25px;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.hero-slider .slider-arrow:hover {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+}
+
+.hero-slider .slider-arrow.prev {
+    left: 25px;
+    right: auto;
+}
+
+.hero-slider .slider-arrow.next {
+    right: 25px;
+    left: auto;
+}
+
+/* SLIDER NOKTALARI */
+
+.hero-slider .slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.hero-slider .slider-dot {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.65);
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.hero-slider .slider-dot.active {
+    width: 28px;
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+/* MOBİL */
+
+@media (max-width: 768px) {
+    .hero-slider {
+        height: 680px;
+        min-height: 680px;
+    }
+
+    .hero-slider .hero-content {
+        padding: 140px 0 90px;
+    }
+
+    .hero-slider .slider-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .hero-slider .slider-arrow.prev {
+        left: 10px;
+    }
+
+    .hero-slider .slider-arrow.next {
+        right: 10px;
+    }
+}
+
+
+/* Slider final touch: consistent arrow positioning and refined image treatment */
+.hero-slider .slider-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+}
+
+.hero-slider .slider-arrow.prev {
+    left: 28px;
+    right: auto;
+}
+
+.hero-slider .slider-arrow.next {
+    right: 28px;
+    left: auto;
+}
+
+.hero-slider .hero-slide {
+    background-position: center center;
+}
+
+@media (min-width: 769px) {
+    .hero-slider .hero-content {
+        max-width: 720px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-slider {
+        min-height: 680px;
+        height: 85vh;
+    }
+}
+
+
+/* =================================
+   KEN BURNS - SADECE ARKA PLAN
+================================= */
+
+.hero-slide {
+    overflow: hidden;
+}
+
+/* Görsel katmanı */
+.hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: inherit;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transform: scale(1);
+    pointer-events: none;
+}
+
+/* Sadece aktif slaydın görseli yakınlaşır */
+.hero-slide.active::after {
+    animation: heroBackgroundZoom 7s ease-out forwards;
+}
+
+@keyframes heroBackgroundZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.10);
+    }
+}
+
+/* Yazılar görsel katmanının üzerinde kalır */
+.hero-slide .container {
+    position: relative;
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide.active::after {
+        animation: none;
+    }
+}
+
+/* =================================
+   ANKA PROJE - PREMIUM PROJECT GALLERY
+================================= */
+
+.projects-page .projects-heading,
+.projects-page .projects-grid {
+    width: min(1240px, 90%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* BAŞLIK ALANI */
+
+.projects-page .projects-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 50px;
+}
+
+.projects-page .projects-section-label {
+    display: inline-block;
+    color: #9A7048;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.projects-page .projects-heading h2 {
+    color: #3D1423;
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    margin: 0;
+}
+
+.projects-page .projects-heading > p {
+    max-width: 390px;
+    color: #77716D;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 5px;
+}
+
+/* PROJE GRID */
+
+.projects-page .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr .95fr;
+    align-items: start;
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.projects-page .portfolio-card {
+    width: 100%;
+    overflow: hidden;
+    background: #3D1423;
+}
+
+.projects-page .portfolio-card:nth-child(1) {
+    margin-top: 35px;
+}
+
+.projects-page .portfolio-card:nth-child(2) {
+    margin-top: 0;
+}
+
+.projects-page .portfolio-card:nth-child(3) {
+    margin-top: 65px;
+}
+
+/* GÖRSELLER */
+
+.projects-page .portfolio-image {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+}
+
+.projects-page .portfolio-card:nth-child(2) .portfolio-image {
+    height: 420px;
+}
+
+.projects-page .portfolio-card:nth-child(3) .portfolio-image {
+    height: 310px;
+}
+
+.projects-page .portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.projects-page .portfolio-card:hover .portfolio-image img {
+    transform: scale(1.07);
+}
+
+/* GÖRSEL ÜZERİ YAZILAR */
+
+.projects-page .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+
+    color: white;
+
+    background: linear-gradient(
+        to top,
+        rgba(35, 10, 20, .94) 0%,
+        rgba(35, 10, 20, .45) 40%,
+        transparent 75%
+    );
+
+    transition: background .4s ease;
+}
+
+.projects-page .portfolio-overlay span {
+    color: #D8B77A;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.projects-page .portfolio-overlay h3 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 400;
+    margin-bottom: 9px;
+}
+
+.projects-page .portfolio-overlay p {
+    color: rgba(255,255,255,.82);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .projects-page .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-page .portfolio-card:nth-child(n) {
+        margin-top: 0;
+    }
+
+    .projects-page .portfolio-card:nth-child(2) .portfolio-image {
+        height: 340px;
+    }
+
+    .projects-page .portfolio-card:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    .projects-page .portfolio-card:nth-child(3) .portfolio-image {
+        height: 380px;
+    }
+}
+
+/* MOBİL */
+
+@media (max-width: 600px) {
+
+    .projects-page .projects-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .projects-page .projects-heading > p {
+        font-size: 13px;
+    }
+
+    .projects-page .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 35px;
+    }
+
+    .projects-page .portfolio-card:nth-child(n) {
+        grid-column: auto;
+        margin-top: 0;
+    }
+
+    .projects-page .portfolio-image,
+    .projects-page .portfolio-card:nth-child(n) .portfolio-image {
+        height: 320px;
+    }
+
+    .projects-page .portfolio-overlay {
+        padding: 22px;
+    }
+}
+
+
+/* =================================
+   ANKA PROJE - PORTFOLIO HERO
+================================= */
+
+.projects-page .inner-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-height: 620px;
+    height: 70vh;
+    max-height: 720px;
+
+    overflow: hidden;
+
+    background-color: #3D1423;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(48, 12, 27, .97) 0%,
+            rgba(48, 12, 27, .88) 40%,
+            rgba(48, 12, 27, .35) 100%
+        ),
+        url("../images/apartman.png");
+
+    background-size: cover;
+    background-position: center 45%;
+}
+
+/* Dekoratif ışık */
+.projects-page .inner-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        135deg,
+        transparent 55%,
+        rgba(199, 167, 122, .13) 100%
+    );
+}
+
+/* Üçgen kaldırıldı */
+.projects-page .inner-hero::after {
+    display: none;
+}
+
+/* HERO İÇERİĞİ */
+.projects-page .inner-hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(1240px, 90%);
+    margin: 0 auto;
+    padding: 80px 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    color: white;
+}
+
+/* ÜST ETİKET */
+.projects-page .inner-hero-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    margin-bottom: 22px;
+}
+
+.projects-page .inner-hero-line span {
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* BAŞLIK */
+.projects-page .inner-hero h1 {
+    max-width: 680px;
+
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5.2vw, 76px);
+    font-weight: normal;
+    line-height: 1.02;
+    letter-spacing: -2px;
+
+    margin-bottom: 22px;
+}
+
+.projects-page .inner-hero h1 em {
+    display: block;
+    color: var(--gold);
+    font-weight: normal;
+}
+
+/* AÇIKLAMA */
+.projects-page .inner-hero-content > p {
+    max-width: 530px;
+
+    color: rgba(255,255,255,.85);
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+/* PROJELERİ KEŞFEDİN */
+.projects-page .projects-discover {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: fit-content;
+    height: auto;
+    flex-shrink: 0;
+
+    margin-top: 5px;
+    padding: 12px 0;
+
+    color: white;
+    background: transparent;
+    font-size: 11px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    border-bottom: 2px solid var(--gold);
+    transition: .3s ease;
+}
+
+.projects-page .projects-discover span {
+    color: var(--gold);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.projects-page .projects-discover:hover {
+    color: var(--gold);
+    gap: 22px;
+}
+
+/* HERO ALT BİLGİ */
+.projects-page .inner-hero-bottom {
+    position: absolute;
+    right: 5%;
+    bottom: 55px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.projects-page .inner-hero-bottom span + span {
+    padding-left: 22px;
+    border-left: 1px solid var(--gold);
+}
+
+/* PROJE GALERİSİ */
+.projects-page .projects-section {
+    background: #F8F5F1;
+    padding: 100px 0;
+}
+
+/* MOBİL */
+@media (max-width: 768px) {
+
+    .projects-page .inner-hero {
+        min-height: 520px;
+        height: auto;
+        max-height: none;
+        background-position: 60% center;
+    }
+
+    .projects-page .inner-hero-content {
+        padding: 100px 0 90px;
+    }
+
+    .projects-page .inner-hero h1 {
+        font-size: clamp(40px, 10vw, 58px);
+    }
+
+    .projects-page .inner-hero-content > p {
+        font-size: 13px;
+    }
+
+    .projects-page .inner-hero-bottom {
+        display: none;
+    }
+}
+
+/* =================================
+   ANKA PROJE - PROJECT DETAIL PAGE
+================================= */
+
+.project-detail-page {
+    background: #F8F5F1;
+}
+
+/* HERO */
+
+.project-detail-page .detail-hero {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(48, 12, 27, .97),
+            rgba(48, 12, 27, .80) 55%,
+            rgba(48, 12, 27, .35)
+        ),
+        url("../images/apartman.png") center 45% / cover;
+}
+
+.project-detail-page .detail-hero-content {
+    width: min(1240px, 90%);
+    margin: 0 auto;
+    padding: 130px 0 80px;
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.project-detail-page .detail-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.project-detail-page .detail-breadcrumb a {
+    color: white;
+    text-decoration: none;
+}
+
+.project-detail-page .detail-breadcrumb a:hover {
+    color: #D8B77A;
+}
+
+.project-detail-page .detail-category {
+    display: inline-block;
+    color: #D8B77A;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.project-detail-page .detail-hero h1 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 22px;
+}
+
+.project-detail-page .detail-hero h1 em {
+    display: block;
+    color: #D8B77A;
+    font-weight: 400;
+}
+
+.project-detail-page .detail-hero-content > p {
+    max-width: 570px;
+    color: rgba(255,255,255,.85);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* KAPAK GÖRSELİ */
+
+.project-detail-page .detail-cover {
+    width: min(1240px, 90%);
+    height: 560px;
+    margin: -45px auto 0;
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(61,20,35,.16);
+}
+
+.project-detail-page .detail-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* PROJE BİLGİLERİ */
+
+.project-detail-page .detail-info-section {
+    padding: 75px 0 65px;
+}
+
+.project-detail-page .detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #DED5CB;
+    border-bottom: 1px solid #DED5CB;
+}
+
+.project-detail-page .detail-info-grid > div {
+    padding: 30px 22px;
+    border-right: 1px solid #DED5CB;
+}
+
+.project-detail-page .detail-info-grid > div:first-child {
+    padding-left: 0;
+}
+
+.project-detail-page .detail-info-grid > div:last-child {
+    border-right: 0;
+}
+
+.project-detail-page .detail-info-grid span {
+    color: #9A7048;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.project-detail-page .detail-info-grid h3 {
+    color: #3D1423;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin-top: 12px;
+}
+
+/* PROJE AÇIKLAMASI */
+
+.project-detail-page .detail-description {
+    padding: 85px 0;
+    background: #fff;
+}
+
+.project-detail-page .detail-description-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: start;
+}
+
+.project-detail-page .detail-description-title > span,
+.project-detail-page .detail-gallery-heading > span {
+    color: #9A7048;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.project-detail-page .detail-description-title h2 {
+    color: #3D1423;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-top: 20px;
+}
+
+.project-detail-page .detail-description-text p {
+    color: #77716D;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+/* GALERİ */
+
+.project-detail-page .detail-gallery-section {
+    padding: 100px 0;
+    background: #F8F5F1;
+}
+
+.project-detail-page .detail-gallery-heading {
+    margin-bottom: 40px;
+}
+
+.project-detail-page .detail-gallery-heading h2 {
+    color: #3D1423;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    margin-top: 12px;
+}
+
+.project-detail-page .detail-gallery {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+}
+
+.project-detail-page .detail-gallery-item {
+    height: 340px;
+    overflow: hidden;
+}
+
+.project-detail-page .detail-gallery-item:first-child {
+    grid-row: span 2;
+    height: 702px;
+}
+
+.project-detail-page .detail-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+}
+
+.project-detail-page .detail-gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* GERİ DÖNÜŞ */
+
+.project-detail-page .detail-back {
+    padding: 35px 0 70px;
+    background: #F8F5F1;
+}
+
+.project-detail-page .detail-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #641E32;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.project-detail-page .detail-back a:hover {
+    color: #9A7048;
+    gap: 18px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .project-detail-page .detail-cover {
+        height: 420px;
+    }
+
+    .project-detail-page .detail-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-detail-page .detail-info-grid > div:nth-child(2) {
+        border-right: 0;
+    }
+
+    .project-detail-page .detail-description-grid {
+        gap: 40px;
+    }
+}
+
+/* MOBİL */
+
+@media (max-width: 600px) {
+    .project-detail-page .detail-hero {
+        min-height: 220px;
+    }
+
+    .project-detail-page .detail-hero-content {
+        padding: 115px 0 80px;
+    }
+
+    .project-detail-page .detail-breadcrumb {
+        margin-bottom: 35px;
+        font-size: 9px;
+    }
+
+    .project-detail-page .detail-cover {
+        width: 90%;
+        height: 280px;
+        margin-top: -25px;
+    }
+
+    .project-detail-page .detail-info-section {
+        padding: 45px 0;
+    }
+
+    .project-detail-page .detail-info-grid > div {
+        padding: 22px 12px;
+    }
+
+    .project-detail-page .detail-info-grid h3 {
+        font-size: 17px;
+    }
+
+    .project-detail-page .detail-description {
+        padding: 60px 0;
+    }
+
+    .project-detail-page .detail-description-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-detail-page .detail-gallery-section {
+        padding: 65px 0;
+    }
+
+    .project-detail-page .detail-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .project-detail-page .detail-gallery-item,
+    .project-detail-page .detail-gallery-item:first-child {
+        grid-row: auto;
+        height: 280px;
+    }
+
+    .project-detail-page .detail-gallery-heading h2 {
+        font-size: 32px;
+    }
+}
+/* PROJE DETAY BAŞLIĞI */
+
+.project-detail-page .detail-title {
+    margin-top: 15px;
+}
+
+.project-detail-page .detail-category {
+    display: block;
+    color: #D8B77A;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.project-detail-page .detail-title h1 {
+    color: #E8C98F;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: .3px;
+    margin: 0;
+    text-shadow: 0 3px 18px rgba(0,0,0,.25);
+}
+
+/* =================================
+   PROJECT GALLERY - TITLE REFINEMENT
+================================= */
+
+.projects-page .portfolio-overlay h3 {
+    color: #E8C98F;
+    font-family: Georgia, serif;
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: .3px;
+    margin-bottom: 10px;
+    transition: color .35s ease, transform .35s ease;
+}
+
+.projects-page .portfolio-card:hover .portfolio-overlay h3 {
+    color: #F5DDAF;
+    transform: translateX(4px);
+}
+
+.projects-page .portfolio-overlay span {
+    color: #D8B77A;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   PREMIUM PROJECT CARD HOVER
+================================= */
+
+.projects-page .portfolio-card {
+    position: relative;
+    transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.projects-page .portfolio-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(199, 167, 122, 0);
+    pointer-events: none;
+    transition: border-color .45s ease;
+}
+
+.projects-page .portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 45px rgba(61, 20, 35, .16);
+}
+
+.projects-page .portfolio-card:hover::after {
+    border-color: rgba(199, 167, 122, .9);
+}
+
+.projects-page .portfolio-image img {
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+
+.projects-page .portfolio-card:hover .portfolio-image img {
+    transform: scale(1.08);
+}
+
+/* =================================
+   ANKA PROJE - GLOBAL PROJECT HOVER
+================================= */
+
+/* Ana sayfa ve projeler sayfası */
+.project-card,
+.portfolio-card {
+    position: relative;
+    transition: transform .45s ease, box-shadow .45s ease;
+}
+
+/* Altın çerçeve */
+.project-card::after,
+.portfolio-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    pointer-events: none;
+    transition: border-color .45s ease;
+}
+
+/* Kart hover */
+.project-card:hover,
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 45px rgba(61, 20, 35, .16);
+}
+
+/* Altın çerçeve görünümü */
+.project-card:hover::after,
+.portfolio-card:hover::after {
+    border-color: rgba(199, 167, 122, .9);
+}
+
+/* Görsel yakınlaşma */
+.project-card img,
+.portfolio-card .portfolio-image img {
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+
+.project-card:hover img,
+.portfolio-card:hover .portfolio-image img {
+    transform: scale(1.08);
+}
+/* PORTFOLIO CARD LINK */
+
+.projects-page a.portfolio-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
